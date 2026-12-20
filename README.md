@@ -1,34 +1,38 @@
 # Cross-Sectional Machine Learning Factor Strategy
 
 ## Overview
-This project implements a production-grade, market-neutral quantitative trading strategy. It utilizes a Random Forest regressor to predict 21-day forward returns for a universe of 50 highly liquid US equities. By ranking these predictions, the strategy constructs a cash-neutral portfolio by going long the top decile and short the bottom decile.
+A market-neutral test: can a random forest rank 50 US large caps on simple features well enough to make money going long the top decile and short the bottom decile? Out of sample, the answer here is no.
 
-## Alpha Methodology & Feature Engineering
-Unlike traditional time-series forecasting, this model predicts the *relative cross-sectional performance* of assets. 
+## Method
+- **Features (cross-sectional z-scores each day):** 21-day momentum, 21-day volatility, 5-day reversal.
+- **Target:** total log return over the next 21 trading days.
+- **Model:** `RandomForestRegressor` (200 trees, max depth 6).
+- **Validation:** first 70% of dates for training, last 30% (roughly 2021–2024) for testing. The last 21 training days are dropped so no training target overlaps the test period.
+- **Portfolio:** rebalanced every 21 days, so holding periods do not overlap; annualised with 12 periods per year.
 
-1. **Factor Generation:** * **Momentum:** 21-day percentage change.
-   * **Volatility:** 21-day rolling standard deviation of log returns.
-   * **Mean Reversion:** Negative 5-day rolling sum of log returns.
-2. **Cross-Sectional Neutralization:** To remove the effect of the broader market regime (Market Beta), all daily factor exposures are neutralized using a cross-sectional Z-score: `(x - mean) / std`.
-3. **Target Variable:** 21-day forward log returns.
+## Results (out of sample)
 
-## Model Architecture
-* **Algorithm:** `RandomForestRegressor` from `scikit-learn` (200 estimators, max depth of 6 to prevent overfitting on noisy financial data).
-* **Validation:** The dataset (2012-2025) is split temporally (70% Train, 30% Out-of-Sample Test) to prevent data leakage and look-ahead bias.
+![Equity curve](results/cross_sectional_equity_curve.png)
 
-## Backtest & Performance Metrics
-The backtester evaluates a daily rebalanced long/short decile portfolio. 
+| Metric | Value |
+| :--- | ---: |
+| CAGR | −6.5% |
+| Annualised volatility | 22.6% |
+| Sharpe ratio (rf = 0) | −0.19 |
+| Max drawdown | −53.9% |
+| Mean rank IC | −0.008 |
+| Rebalances | 47 |
 
-* **CAGR:** [Run the script and insert number here]%
-* **Annualized Volatility:** [Run the script and insert number here]%
-* **Sharpe Ratio:** [Run the script and insert number here]
-* **Max Drawdown:** [Run the script and insert number here]%
-* **Mean Information Coefficient (IC):** [Run the script and insert number here]
+## What this shows
+A rank IC of about zero means the model's ranking carries no information about next month's returns. An earlier version of this script looked better, but it measured a single day's return 21 days ahead and annualised daily data as monthly. Once the target and the annualisation were fixed, the edge disappeared.
 
-*(Note: Transaction costs, slippage, and borrow fees are currently excluded from this baseline model).*
+## Limitations
+- The 50 stocks are today's large caps, so the sample has survivorship bias.
+- No transaction costs, slippage or borrow fees.
+- Three features only; adding value, quality or earnings-revision factors is the obvious next test.
 
 ## How to Run
-
-1. Ensure dependencies are installed:
-   ```bash
-   pip install pandas numpy yfinance scikit-learn matplotlib
+```bash
+pip install pandas numpy yfinance scikit-learn matplotlib
+python cross_sectional_ml_factor.py
+```
