@@ -1,4 +1,5 @@
 # Cross-Sectional Machine Learning Factor Strategy
+![CI](https://github.com/alibrahimov/cross-sectional-ml-factor/actions/workflows/ci.yml/badge.svg)
 
 ## Overview
 A market-neutral test: can a random forest rank 50 US large caps on simple features well enough to make money going long the top decile and short the bottom decile? Out of sample, the answer here is no.
@@ -33,6 +34,8 @@ A rank IC of about zero means the model's ranking carries no information about n
 
 ## How to Run
 ```bash
-pip install pandas numpy yfinance scikit-learn matplotlib
+git clone https://github.com/alibrahimov/cross-sectional-ml-factor.git
+cd cross-sectional-ml-factor
+pip install -r requirements.txt
 python cross_sectional_ml_factor.py
 ```
