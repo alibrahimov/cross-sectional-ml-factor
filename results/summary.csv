@@ -1,0 +1,5 @@
+Universe,Model,Mean rank IC,IC t-stat,Sharpe before costs,Sharpe after costs,CAGR after costs,Volatility,Max drawdown,Turnover per year,Rebalances,Equal-weighted CAGR
+50 large caps of today,Random forest,0.0511,3.5188,0.7334,0.6055,0.1411,0.2829,-0.4757,31.2073,263,0.1686
+50 large caps of today,Linear (ridge),0.0535,3.4619,0.6374,0.5011,0.098,0.2478,-0.4136,28.7763,263,0.1686
+S&P 500 members at the time,Random forest,0.0177,2.2466,0.0894,-0.1213,-0.0409,0.1839,-0.7651,33.7632,263,0.1044
+S&P 500 members at the time,Linear (ridge),0.017,1.4997,0.0269,-0.1458,-0.0625,0.2273,-0.8418,34.2597,263,0.1044

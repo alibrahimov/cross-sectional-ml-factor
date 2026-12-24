@@ -1,0 +1,11 @@
+,50 large caps of today,50 large caps of today,S&P 500 members at the time,S&P 500 members at the time
+,IC,t-stat,IC,t-stat
+return_1m,-0.0192,-1.4525,-0.0227,-2.0803
+momentum_12_1,0.0038,0.2418,0.0133,1.0099
+momentum_6_1,-0.0243,-1.5924,-0.0001,-0.0064
+reversal_5d,0.0059,0.4497,0.0118,1.1104
+volatility_1m,0.0501,3.1255,-0.0022,-0.1569
+volatility_1y,0.0615,3.3799,-0.0001,-0.004
+distance_to_high,-0.0432,-2.7589,0.0022,0.1472
+max_daily_return,0.0389,2.8608,-0.0062,-0.5451
+beta,0.0505,2.5693,0.0042,0.2318

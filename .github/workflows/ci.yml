@@ -14,4 +14,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python -m py_compile cross_sectional_ml_factor.py
+      - run: python -m py_compile data.py cross_sectional_ml_factor.py
+      - run: python -m pytest -q

@@ -1,5 +1,7 @@
 numpy
 pandas
 yfinance
+duckdb
 scikit-learn
 matplotlib
+pytest
